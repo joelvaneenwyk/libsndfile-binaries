@@ -1,0 +1,18 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - cmd: |
+          vcpkg update
+      - for:
+          matrix:
+            triplet: ["x64", "arm64", "x86"]
+        cmd: |
+          vcpkg install \
+            libsndfile:"{{.ITEM.triplet}}-windows-custom" \
+            --overlay-triplets="{{joinPath .TASKFILE_DIR "triplets"}}"
+          pwsh -NoProfile -Command \
+            "Copy-Item {{.TASKFILE_DIR}}/installed/libsndfile_{{.ITEM.triplet}}/bin/sndfile.dll -Destination libsndfile_{{.ITEM.triplet}}.dll"
