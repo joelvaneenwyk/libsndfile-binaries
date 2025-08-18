@@ -14,7 +14,7 @@ jobs:
       fail-fast: true
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile library
         run: ./mac_build.sh
       - uses: actions/upload-artifact@v4
@@ -32,7 +32,7 @@ jobs:
       fail-fast: true
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile library
         run: ./mac_build.sh arm64
       - uses: actions/upload-artifact@v4
@@ -50,7 +50,7 @@ jobs:
       fail-fast: true
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile library
         run: ./linux_build.sh
       - uses: actions/upload-artifact@v4
@@ -65,7 +65,7 @@ jobs:
     container:
       image: quay.io/pypa/manylinux_2_28_x86_64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile library
         run: ./linux_build.sh
       - uses: actions/upload-artifact@v4
@@ -90,7 +90,7 @@ jobs:
                              python3 \
                              g++-aarch64-linux-gnu \
                              pkg-config
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile library
         run: |
           export CONFIGURE_FLAGS="--host=aarch64-linux-gnu --build=x86_64-linux-gnu"
@@ -114,7 +114,7 @@ jobs:
             libname: "libsndfile_arm64.dll"
       fail-fast: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
         with:
